@@ -24,6 +24,9 @@ def main() -> None:
     # Gate self-check: 1-199 characters, single sentence, not blank.
     assert 1 <= len(text) <= 199, f"length {len(text)} outside 1-199"
     assert text.count(".") == 1 and text.endswith("."), "must be exactly one sentence"
+    # Judge criterion 1: plainly about office life -- require an office anchor.
+    office_words = ("office", "HR", "manager", "meeting", "inbox", "coworker", "boss")
+    assert any(w.lower() in text.lower() for w in office_words), "no office anchor word"
     assert text.strip() == text and text, "must not be only whitespace"
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
